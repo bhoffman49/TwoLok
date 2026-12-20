@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening a locked file - TwoLok User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="home" href="index.html">TwoLok</a><span class="tag">User Guide</span></header>
+<nav><a href="index.html">Contents</a>
+<a href="lock.html">Locking a file</a>
+<a href="unlock.html" class="here">Opening a locked file</a>
+<a href="security.html">How safe is it</a>
+<a href="questions.html">Questions</a></nav>
+<main>
+<h1>Opening a locked file</h1>
+<p class="lead">Double-click the locked <code>.exe</code>. Its unlock window opens; TwoLok itself doesn't need to be
+on that PC.</p>
+
+<h2 id="passphrases">Locked with two passphrases</h2>
+<ol>
+  <li>Person one types their passphrase and presses <span class="ui">Unlock 1</span>. It shows
+    <span class="wait">(Pending)</span>.</li>
+  <li>Person two types theirs and presses <span class="ui">Unlock 2</span>. The pair is checked straight away.</li>
+  <li>If both show <span class="ok">Accepted &#x2713;</span>, choose a folder under
+    <span class="ui">Extract to folder</span> and press <span class="ui">Extract</span>. The folder opens when it's
+    done.</li>
+</ol>
+<table>
+  <tr><th>The window shows</th><th>Meaning</th></tr>
+  <tr><td class="wait">(Pending)</td><td>One passphrase is in. A single passphrase can't be checked on its own, so it
+    waits for the other.</td></tr>
+  <tr><td class="ok">Accepted &#x2713; on both</td><td>The two passphrases together open this file.
+    <span class="ui">Extract</span> is now available.</td></tr>
+  <tr><td class="bad">Failed &#x2717; on both</td><td>The pair doesn't open this file. Both boxes are cleared; both
+    people type theirs again.</td></tr>
+</table>
+<p class="note">Why both turn red and not just the wrong one: the key only exists once both passphrases are
+combined. To tell them apart, the file would have to store a check for each passphrase, and then an attacker could
+guess each one separately. That would defeat the whole point.</p>
+<p>The order matters: the first passphrase goes in the first box.</p>
+
+<h2 id="keyfiles">Locked with two key files</h2>
+<ol>
+  <li>Press the first <span class="ui">Browse...</span> and pick one of the <code>.2key</code> files.</li>
+  <li>Press the second <span class="ui">Browse...</span> and pick the other one. Either key can go in either box.</li>
+  <li>Choose a folder under <span class="ui">Extract to folder</span> and press <span class="ui">Extract</span>.</li>
+</ol>
+<p>Files locked with a single key file by TwoLok 1.0 still open the same way they always did: their own unlock
+window has one key file box.</p>
+
+<h2 id="extract">Extracting</h2>
+<p>TwoLok never overwrites files that are already in the target folder. If something is in the way, it stops and
+says which file. Pick an empty folder, or move the old files out first. Every block of the locked file is checked
+as it's read, so a damaged or tampered file stops with an error instead of handing you garbage.</p>
+<p class="warn">After extracting, the files are ordinary files on the disk. If they should stay secret, delete them
+when you're done and keep only the locked program.</p>
+</main>
+<footer>TwoLok 1.1 - two-person file lock by Level103. Free for noncommercial use (PolyForm Noncommercial); source-available.</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# build output and generated binaries
+build/
+dist/
+*.dcu
+*.res
+*.RES
+*.exe
+*.obj
+__history/
+*.local
+*.identcache
+
+# the prebuilt icon resource is the one .res we keep (built by tools\make_icon_res.py)
+!assets/appicon.res
+
+# my own drafts for level103.com and the old 1.0 help page
+site/

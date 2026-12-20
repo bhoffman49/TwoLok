@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locking a file - TwoLok User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="home" href="index.html">TwoLok</a><span class="tag">User Guide</span></header>
+<nav><a href="index.html">Contents</a>
+<a href="lock.html" class="here">Locking a file</a>
+<a href="unlock.html">Opening a locked file</a>
+<a href="security.html">How safe is it</a>
+<a href="questions.html">Questions</a></nav>
+<main>
+<h1>Locking a file</h1>
+<p class="lead">Everything happens in the main window, from top to bottom: the two passphrases (or two key files),
+what to lock, and how the locked program should look.</p>
+
+<h2 id="source">1. Choose what to lock</h2>
+<p>Press <span class="ui">Select file...</span> or <span class="ui">Select folder...</span>, type a path into
+<span class="ui">Source</span>, or drag a file or folder onto the window. The list shows every file that will go
+in, and the line under it shows the count and total size. A folder goes in with everything inside it, sub-folders
+included.</p>
+
+<h2 id="passphrases">2a. Two passphrases</h2>
+<ol>
+  <li>Person one types the first passphrase and presses <span class="ui">Lock 1</span>.</li>
+  <li>A small box asks them to type it again. That's only there to catch typos. If both match, the row turns to
+    <span class="ok">Validated</span> and the button reads <span class="ui">Locked</span>.</li>
+  <li>Person two does the same with the second passphrase and <span class="ui">Lock 2</span>.</li>
+</ol>
+<p>Each passphrase needs at least 8 characters, and the two have to be different. Otherwise one person could open
+the file alone. Once a passphrase is locked it can't be edited; if you made a mistake, close TwoLok and start
+again.</p>
+<p class="note">Each person should type their own passphrase while the other looks away. If one person knows both,
+the two-person lock is gone.</p>
+
+<h2 id="keyfiles">2b. Two key files</h2>
+<p>A key file is a small file of 64 random bytes. It can't be guessed. Key files are handy when the same person
+locks the file but two people should open it: you make both keys, keep one, and give the other to the second
+person, on a USB stick for example.</p>
+<ol>
+  <li>Tick <span class="ui">Use two key files instead of passphrases</span>. The passphrase boxes switch off.</li>
+  <li>Press <span class="ui">Key 1</span> and choose where to save the first key file (it ends in
+    <code>.2key</code>).</li>
+  <li>Press <span class="ui">Key 2</span> and save the second one.</li>
+  <li>Lock the file as usual.</li>
+</ol>
+<p>Both key files are needed to open the locked program; it doesn't matter which one goes in which box.</p>
+<p class="warn">Keep the two key files apart, and away from the locked program. Anyone who has the program and both
+key files can open it. TwoLok never overwrites an existing key file, because replacing it would make whatever was
+locked with it impossible to open. If a key file is lost, the data is gone.</p>
+
+<h2 id="options">3. The locked program</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td class="ui">Algorithm</td><td>AES-256-GCM (the default) or ChaCha20-Poly1305. Both are strong. I'd leave
+    the default unless you have a reason to change it.</td></tr>
+  <tr><td class="ui">Compression</td><td><b>Normal</b> (the default) is fast. <b>Maximum</b> uses LZMS, a
+    compressor built into Windows: in my tests programs and documents came out about 10-15% smaller, but locking
+    took about five times as long. Opening is quick either way. Photos, video and zip files hardly shrink with
+    either, and on some very repetitive files Maximum can even come out a bit bigger, so it's worth a try rather
+    than a sure thing. Maximum needs Windows 8 or newer on both ends.</td></tr>
+  <tr><td class="ui">Name</td><td>The file name of the locked program. TwoLok suggests one from what you're
+    locking.</td></tr>
+  <tr><td class="ui">Choose Icon</td><td>Gives the locked program any <code>.ico</code> icon you like.
+    Double-click the icon picture to go back to the default one.</td></tr>
+  <tr><td class="ui">Create ini file</td><td>Writes an <code>autorun.inf</code> next to the locked program, for a USB
+    drive. It only sets the drive's icon and label: Windows 7 and newer don't run programs from USB sticks on their
+    own, so the person still has to double-click the <code>.exe</code>. If there's already an
+    <code>autorun.inf</code> in that folder, TwoLok leaves it alone.</td></tr>
+</table>
+<p>Press <span class="ui">Encrypt and create the locked program</span>, pick where to save it and wait for "Done".
+It takes a second or two before the progress bar moves: that's the passphrases being stretched, on purpose (see
+<a href="security.html">How safe is it</a>). The locked program can't be saved inside the folder it's locking.</p>
+<p>Files are always compressed before they're encrypted. Programs, documents and text usually shrink a lot;
+photos, video and zip files are already compressed and stay about the same size. When it's done, both passphrase
+boxes are cleared.</p>
+</main>
+<footer>TwoLok 1.1 - two-person file lock by Level103. Free for noncommercial use (PolyForm Noncommercial); source-available.</footer>
+</body>
+</html>

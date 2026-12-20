@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions - TwoLok User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="home" href="index.html">TwoLok</a><span class="tag">User Guide</span></header>
+<nav><a href="index.html">Contents</a>
+<a href="lock.html">Locking a file</a>
+<a href="unlock.html">Opening a locked file</a>
+<a href="security.html">How safe is it</a>
+<a href="questions.html" class="here">Questions</a></nav>
+<main>
+<h1>Questions and problems</h1>
+<table>
+  <tr><th>Problem</th><th>What to do</th></tr>
+  <tr><td>Windows SmartScreen or antivirus warns about the program</td><td>That's normal for small unsigned
+    programs. Check where the file came from. If you downloaded TwoLok, you can compare its SHA-256 with the one on
+    the download page.</td></tr>
+  <tr><td>"These two passphrases do not open this file"</td><td>One or both are wrong, or they went into the wrong
+    boxes (first and second matter). Try again carefully, and check Caps Lock.</td></tr>
+  <tr><td>"These two key files do not open this file"</td><td>At least one of the key files belongs to a different
+    locked program. Find the pair that was made with this one.</td></tr>
+  <tr><td>"Both boxes hold the same keyfile"</td><td>The same <code>.2key</code> file was picked twice. Pick the other
+    key in the second box.</td></tr>
+  <tr><td>"This file needs two keyfiles" (or passphrases)</td><td>The file was locked the other way. Use the
+    matching method.</td></tr>
+  <tr><td>"Already exists (not overwritten)"</td><td>Extract to an empty folder, or move the existing files out of the
+    way first.</td></tr>
+  <tr><td>"The locked program cannot be saved inside the folder it is locking"</td><td>Save it somewhere outside the
+    folder you're locking.</td></tr>
+  <tr><td>The Lock button says Locked and I made a typo</td><td>Close and reopen TwoLok to start again. The re-enter
+    step usually catches typos before this.</td></tr>
+  <tr><td>"That key file already exists"</td><td>TwoLok won't overwrite a key file. Choose a new name.</td></tr>
+  <tr><td>Nothing happens when I plug in the USB drive</td><td>Expected: Windows no longer runs programs from USB
+    drives on its own. Double-click the <code>.exe</code>.</td></tr>
+  <tr><td>"Damaged data" or "truncated or damaged"</td><td>The locked file was changed or not copied completely. Copy
+    it again from the original.</td></tr>
+  <tr><td>Locking or unlocking pauses for a second or two</td><td>That's Argon2id stretching the passphrases. It's
+    meant to be slow, so guessing is slow too.</td></tr>
+  <tr><td>Locking with Maximum compression takes a long time</td><td>That's normal: it's about five times slower than
+    Normal. For big folders of photos or video, use Normal; they don't get smaller anyway.</td></tr>
+  <tr><td>"Maximum compression needs the Windows Compression API"</td><td>That Windows is older than Windows 8. Lock
+    it again with Normal.</td></tr>
+  <tr><td>F1 says it could not unpack the user guide</td><td>TwoLok writes the pages to your temp folder before
+    opening them. Check that the temp folder isn't full or read-only.</td></tr>
+</table>
+</main>
+<footer>TwoLok 1.1 - two-person file lock by Level103. Free for noncommercial use (PolyForm Noncommercial); source-available.</footer>
+</body>
+</html>

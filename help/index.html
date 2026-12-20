@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contents - TwoLok User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="home" href="index.html">TwoLok</a><span class="tag">User Guide</span></header>
+<nav><a href="index.html" class="here">Contents</a>
+<a href="lock.html">Locking a file</a>
+<a href="unlock.html">Opening a locked file</a>
+<a href="security.html">How safe is it</a>
+<a href="questions.html">Questions</a></nav>
+<main>
+<h1>TwoLok User Guide</h1>
+<p class="lead">TwoLok locks a file or a whole folder into a single program (an <code>.exe</code>). To open it you
+need <b>two different passphrases</b>, typed by two different people, or <b>two key files</b>. One alone gets
+nobody anywhere. The locked program carries its own small unlock window, so whoever opens it doesn't need
+TwoLok.</p>
+
+<p>I built TwoLok for myself, mostly because I liked the idea of a file that one person can't open alone. It's a
+hobby project: I've tested it a lot, but nobody has audited it. The <a href="security.html">How safe is it</a> page
+is honest about what that means.</p>
+
+<h2>Contents</h2>
+<ul class="toc">
+  <li><a href="lock.html">Locking a file</a>: the main window, passphrases, key files and the options</li>
+  <li><a href="unlock.html">Opening a locked file</a>: the unlock window and what its marks mean</li>
+  <li><a href="security.html">How safe is it</a>: what protects your files, and the limits</li>
+  <li><a href="questions.html">Questions and problems</a>: error messages and what to do</li>
+</ul>
+
+<h2>Quick start</h2>
+<ol>
+  <li>Drag a file or folder onto the TwoLok window, or press <span class="ui">Select file...</span> or
+    <span class="ui">Select folder...</span>.</li>
+  <li>Person one types the first passphrase and presses <span class="ui">Lock 1</span>, then types it again when
+    asked. Person two does the same with <span class="ui">Lock 2</span>.<br>
+    Or tick <span class="ui">Use two key files instead of passphrases</span> and press <span class="ui">Key 1</span>
+    and <span class="ui">Key 2</span> to make the two key files.</li>
+  <li>Give the locked program a name and press <span class="ui">Encrypt and create the locked program</span>.</li>
+</ol>
+<p>To open it, double-click the locked <code>.exe</code>, both people enter their part, and you press
+<span class="ui">Extract</span>.</p>
+
+<h2>About these pages</h2>
+<p>This guide is built into <code>TwoLok.exe</code>, so the program is still a single file. Press <kbd>F1</kbd> in
+TwoLok and it puts the pages in your temp folder (<code>%TEMP%\TwoLok-Help</code>) and opens the page for the
+window you're in, in your browser. It works without an internet connection. It describes TwoLok 1.1.</p>
+</main>
+<footer>TwoLok 1.1 - two-person file lock by Level103. Free for noncommercial use (PolyForm Noncommercial); source-available.</footer>
+</body>
+</html>

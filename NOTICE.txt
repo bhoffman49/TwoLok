@@ -1,0 +1,24 @@
+TwoLok - two-person file lock
+Required Notice: Copyright (c) 2026 Brian Hoffman (Level103) https://www.level103.com
+
+The TwoLok program source code is licensed under the PolyForm Noncommercial License 1.0.0
+(see LICENSE). The lock pictures and the default icon are not part of that licence
+(see ART-LICENSE.md).
+
+Third-party notices
+
+Icons
+  The padlock (locked / unlocked), check mark and cross images in the main window
+  come from Google's Material icons (https://fonts.google.com/icons), used under
+  the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+  Copyright Google LLC.
+
+  The default application icon (assets\folderlok.ico / folderlok.png) and the
+  unlock-window picture (assets\folderlock2.ico / folderlock2.png) were made by
+  the author of TwoLok.
+
+Crypto units
+  src\Ean.BCrypt.pas, src\Ean.Crypto.pas and src\Ean.Suites.pas come from my own
+  Encrypt-A-Note project (https://github.com/bhoffman49/Encrypt-A-Note), where they are
+  under the MIT License: Copyright (c) 2026 Brian Hoffman. Those three files may still be
+  used under the MIT terms; the full text is in src\LICENSE-MIT-Ean.txt.
